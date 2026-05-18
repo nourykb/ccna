@@ -1,0 +1,12 @@
+# Dépendances (Trop lourd)
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Environnement (Secret)
+.env
+backend/.env
+
+# Docker & Logs
+npm-debug.log*
+.dockerignore

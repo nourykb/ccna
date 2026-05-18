@@ -1,0 +1,31 @@
+services:
+  database:
+    image: mongo:latest
+    container_name: mongodb_cisco
+    ports:
+      - "27017:27017"
+
+  backend:
+    build: ./backend
+    container_name: api_cisco
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://database:27017/networkGame
+    depends_on:
+      - database
+
+  frontend:
+    build: ./frontend
+    container_name: ui_cisco
+    ports:
+      - "5173:5173" # Port par défaut de Vite
+    stdin_open: true
+    volumes:
+      - ./frontend:/app         # <--- AJOUTE CETTE LIGNE (Lien direct)
+      - /app/node_modules       # <--- AJOUTE CETTE LIGNE (Empêche d'écraser les modules)
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    tty: true
+    depends_on:
+      - backend
